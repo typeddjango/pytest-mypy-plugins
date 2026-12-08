@@ -73,14 +73,9 @@ class YamlTestFile(pytest.File):
 
         for raw_test in parsed_file:
             test_name_prefix = raw_test["case"]
-            if " " in test_name_prefix:
-                raise ValueError(
-                    f"Invalid test name {test_name_prefix!r}, only '[a-zA-Z0-9_]' is allowed."
-                )
-            else:
-                parametrized = parser.parse_parametrized(
-                    raw_test.get("parametrized", [])
-                )
+            parametrized = parser.parse_parametrized(
+                raw_test.get("parametrized", [])
+            )
 
             for params in parametrized:
                 if params:
