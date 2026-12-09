@@ -46,30 +46,6 @@ if TYPE_CHECKING:
     ]
 
 
-class TraceLastReprEntry(ReprEntry):
-    def toterminal(self, tw: TerminalWriter) -> None:
-        if not self.reprfileloc:
-            return
-
-        self.reprfileloc.toterminal(tw)
-        for line in self.lines:
-            red = line.startswith("E   ")
-            tw.line(line, bold=True, red=red)
-
-
-def make_files(rootdir: Path, files_to_create: dict[str, str]) -> list[str]:
-    created_modules = []
-    for rel_fpath, file_contents in files_to_create.items():
-        fpath = rootdir / rel_fpath
-        fpath.parent.mkdir(parents=True, exist_ok=True)
-        fpath.write_text(file_contents)
-
-        created_module = files.fname_to_module(fpath, root_path=rootdir)
-        if created_module:
-            created_modules.append(created_module)
-    return created_modules
-
-
 def run_mypy_typechecking(
     cmd_options: list[str], stdout: TextIO, stderr: TextIO
 ) -> int:
