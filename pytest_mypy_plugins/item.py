@@ -46,17 +46,6 @@ if TYPE_CHECKING:
     ]
 
 
-class TraceLastReprEntry(ReprEntry):
-    def toterminal(self, tw: TerminalWriter) -> None:
-        if not self.reprfileloc:
-            return
-
-        self.reprfileloc.toterminal(tw)
-        for line in self.lines:
-            red = line.startswith("E   ")
-            tw.line(line, bold=True, red=red)
-
-
 def make_files(rootdir: Path, files_to_create: dict[str, str]) -> list[str]:
     created_modules = []
     for rel_fpath, file_contents in files_to_create.items():
