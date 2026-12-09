@@ -117,9 +117,6 @@ class TypecheckAssertionError(AssertionError):
         self.error_message = error_message or ""
         self.lineno = lineno
 
-    def first_line(self) -> str:
-        return self.__class__.__name__ + '(message="Invalid output")'
-
     def __str__(self) -> str:
         return self.error_message
 
@@ -369,17 +366,6 @@ def render_template(template: str, parametrized_data: Mapping[str, Any]) -> str:
             for key, value_param in parametrized_data.items()
         }
     )
-
-
-def get_func_first_lnum(
-    attr: Callable[..., None],
-) -> tuple[int, list[str]] | None:
-    lines, _ = inspect.getsourcelines(attr)
-    for lnum, line in enumerate(lines):
-        no_space_line = line.strip()
-        if f"def {attr.__name__}" in no_space_line:
-            return lnum, lines[lnum + 1 :]
-    raise ValueError(f'No line "def {attr.__name__}" found')
 
 
 @contextmanager
