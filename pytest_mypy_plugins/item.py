@@ -222,9 +222,8 @@ class OutputChecker:
     def check(self, ret_code: int, stdout: str, stderr: str) -> None:
         mypy_output = stdout + stderr
         if ret_code == ReturnCodes.FATAL_ERROR:
-            print(mypy_output, file=sys.stderr)
             raise TypecheckAssertionError(
-                error_message="Critical error occurred"
+                error_message=f"Critical error occurred\n{mypy_output}"
             )
 
         output_lines = []
