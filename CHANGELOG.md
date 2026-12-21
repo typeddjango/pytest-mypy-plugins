@@ -5,6 +5,7 @@
 ### Bugfixes
 
 - Fixed key validation in `parse_parametrized`, #219
+- Support `mypy@2.5.0`
 
 
 ## 4.1.0
