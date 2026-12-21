@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### Features
+
+- Show mypy's output, including the traceback, in the failure message
+  when mypy crashes, #46
+
 ### Bugfixes
 
 - Fixed key validation in `parse_parametrized`, #219
